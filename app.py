@@ -34,10 +34,10 @@ MODEL_URL = ("https://storage.googleapis.com/mediapipe-models/hand_landmarker/"
              "hand_landmarker/float16/1/hand_landmarker.task")
 CARPETA_SESIONES = "sesiones"
 
-ANCHO = 320                  # ancho al que se reduce cada fotograma
+ANCHO = 256                  # ancho al que se reduce cada fotograma (pequeño: servidor lento)
 MIN_CONF_MANO = 0.5          # confianza mínima de MediaPipe
 
-CALIB_FRAMES = 30            # fotogramas de calibración
+CALIB_FRAMES = 15            # fotogramas de calibración (menos: llegan pocos fps)
 JITTER_UNIDAD = 0.004        # temblor que equivale a un paso extra de suavizado
 JITTER_SEG = 0.03            # segundos extra de suavizado por cada paso
 VENTANA_SEG = 0.12           # segundos que cubre el promedio de la punta del dedo
@@ -460,7 +460,7 @@ def construir_demo():
         archivo = gr.File(label="JSON de la sesión")
 
         entrada.stream(al_fotograma, [entrada, sesion], [salida, lienzo, estado, sesion],
-                       stream_every=0.1, time_limit=900, concurrency_limit=8,
+                       stream_every=0.25, time_limit=900, concurrency_limit=8,
                        show_progress="hidden")
         b_color.click(boton("cambiar_color"), sesion, sesion)
         b_des.click(boton("deshacer"), sesion, sesion)
