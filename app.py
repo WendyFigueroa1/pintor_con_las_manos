@@ -471,7 +471,9 @@ def construir_demo():
 
 
 if __name__ == "__main__":
-    obtener_detector()          # carga el modelo antes del primer fotograma
+    # El modelo se carga en segundo plano para que el puerto abra de inmediato
+    # (Render cancela el despliegue si el puerto tarda demasiado en abrirse)
+    threading.Thread(target=obtener_detector, daemon=True).start()
     # Render indica el puerto con la variable PORT y exige escuchar en 0.0.0.0
     construir_demo().launch(server_name="0.0.0.0",
-                            server_port=int(os.environ.get("PORT", 10000)))
+                            server_port=int(os.environ.get("PORT", 7860)))
